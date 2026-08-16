@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO BULD - REALISMO SUCIO XII - DANIEL REMESEIRO</title>
+    <style>
+        /* Base Reset & Configuration */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #000000;
+            line-height: 1.5;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .master-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+
+        /* --- ENCABEZADO PROYECTO BULD --- */
+        .project-header {
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        .project-title {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin: 0 0 5px 0;
+            color: #000000;
+        }
+
+        .project-subtitle {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: #000000; 
+            letter-spacing: 1px;
+            margin: 0 0 10px 0;
+        }
+
+        /* --- 1. ESTRUCTURA DEL POEMA XII --- */
+        .poem-page-block {
+            margin-bottom: 30px;
+        }
+
+        .poem-container {
+            width: 100%;
+            margin: 10px 0 25px 0;
+            padding: 30px;
+            background-color: #ffffff;
+            border-left: 3px solid #000000;
+        }
+
+        .poem-title {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 8px;
+        }
+
+        .poem-body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 14.5px;
+            font-weight: 500;
+            line-height: 1.8;
+            color: #000000;
+        }
+
+        .poem-body .verse-group {
+            margin-bottom: 18px;
+        }
+
+        /* --- 2. SECCIÓN DE FOTOGRAFÍA --- */
+        .photo-page {
+            width: 100%;
+            margin-bottom: 25px;
+            background-color: #ffffff;
+        }
+
+        .photo-page-bg {
+            width: 100%;
+            background-color: #ffffff;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            line-height: 0;
+        }
+
+        .photo-wrapper img {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 55vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 10px;
+            font-family: Arial, sans-serif;
+            letter-spacing: 1px;
+            line-height: 1;
+            pointer-events: none;
+            z-index: 25;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .photo-details-block {
+            width: 100%;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5px 8px 5px;
+            border-bottom: 2px solid #000000;
+        }
+
+        .photo-details-left-spacer {
+            width: 32px; 
+        }
+
+        .photo-title-center {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #000000;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .zoom-icon-btn {
+            background-color: #000000;
+            width: 32px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .zoom-icon-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* --- 3. NOTA CURATORIAL ESTILIZADA (ESTILO JUAN JOSÉ MILLÁS) --- */
+        .curatorial-section {
+            margin-top: 25px;
+            margin-bottom: 25px;
+            padding: 20px 25px;
+            background-color: #fafafa;
+            border-left: 3px solid #000000;
+        }
+
+        .curatorial-title {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 6px;
+            color: #000000;
+        }
+
+        .curatorial-text {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 14px;
+            font-style: italic;
+            color: #111111;
+            line-height: 1.65;
+            text-align: justify;
+            margin: 0;
+        }
+
+        .curatorial-text p {
+            margin: 0 0 10px 0;
+        }
+
+        .curatorial-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- 4. PIE MAESTRO BULD --- */
+        .second-page-block {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .contact-section {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px solid #000000;
+        }
+
+        .unified-footer-box {
+            text-align: center;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: #000000;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+
+        .unified-footer-box a {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        /* BOTÓN WEB ACCIONES */
+        .web-actions-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn-pdf {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content-wrapper {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .lightbox-img-container {
+            position: relative;
+            max-width: 95vw;
+            max-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #000000;
+            font-size: 45px;
+            font-weight: 100;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 10000;
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 30px; 
+            color: #000000;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            text-align: center;
+            width: 100%;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        /* ADAPTACIÓN RESPONSIVA */
+        @media screen and (max-width: 768px) {
+            .master-container {
+                padding: 10px;
+            }
+
+            .project-title {
+                font-size: 20px;
+            }
+
+            .project-subtitle {
+                font-size: 13px;
+            }
+
+            .poem-container {
+                padding: 18px;
+            }
+
+            .curatorial-section {
+                padding: 15px;
+            }
+
+            .photo-wrapper img {
+                max-height: 45vh;
+            }
+
+            .unified-footer-box {
+                font-size: 10px;
+            }
+        }
+
+        /* AJUSTES PARA IMPRESIÓN */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 12mm 15mm 12mm;
+            }
+            
+            body { 
+                background-color: #ffffff !important; 
+            }
+            
+            .web-actions-container, .lightbox, .zoom-icon-btn, .photo-details-left-spacer { 
+                display: none !important; 
+            }
+
+            .poem-container {
+                border-left: 2px solid #000000 !important;
+                padding: 15px !important;
+            }
+
+            .curatorial-section {
+                border-left: 2px solid #000000 !important;
+                padding: 12px !important;
+                margin-top: 15px !important;
+            }
+
+            .second-page-block {
+                page-break-inside: avoid !important;
+            }
+
+            .photo-wrapper img {
+                max-height: 40vh !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="master-container">
+        
+        <!-- ENCABEZADO Y POEMA XII -->
+        <div class="poem-page-block">
+            <header class="project-header">
+                <h1 class="project-title">PROYECTO BULD</h1>
+                <div class="project-subtitle">REALISMO SUCIO XII</div>
+            </header>
+
+            <div class="poem-container">
+                <div class="poem-title">POEMA XII — LA GALLINA, EL ALGORITMO Y EL DESORDEN DE LAS COSAS</div>
+                
+                <div class="poem-body">
+                    <div class="verse-group">
+                        LA GALLINA NOS MIRA DE FRENTE / Y NO NOS ASOMBRA.<br>
+                        En un mundo donde todo está patas arriba, / QUE UN AVE NOS HABLE ES LO MÁS NORMAL.<br>
+                        Sus ojos redondos, fijos como dos cámaras de seguridad, / REGISTRAN NUESTRA DUDOSA EXISTENCIA.<br>
+                        Los niños viven pegados a las pantallas buscando un apego digital, / Y LOS JÓVENES PAGAN ALQUILERES DE FANTASMA SIN LLEGAR A FIN DE MES.
+                    </div>
+                    <div class="verse-group">
+                        "¿De qué os sirve tanta Inteligencia Artificial —nos dice el animal— / SI NI SIQUIERA TENÉIS DÓNDE CAEROS MUERTOS?"<br>
+                        El algoritmo predice el clima, la bolsa y la muerte, / PERO NO OS DA UNA HIPOTECA NI UN TRABAJO CON DIGNIDAD.<br>
+                        La tecnología os promete el cielo en la nube, / MIENTRAS VOSOTROS OS AHOGÁIS EN UN CUENCO DE AGUA SUCIA.<br>
+                        Yo sigo aquí, sobre el hormigón, picoteando el suelo / Y PONIENDO UN HUEVO VERDADERO CADA MAÑANA.
+                    </div>
+                    <div class="verse-group">
+                        Nos habla directamente, sin parpadear, / Y NOSOTROS ESCUCHAMOS PORQUE YA NO ENTENDEMOS NADA.<br>
+                        El mercado laboral es un holograma que parpadea / Y EL FUTURO ES UN ALQUILER TEMPORAL QUE NADIE PUEDE PAGAR.<br>
+                        Mueve la cresta con un espasmo de lucidez / Y LANZA SU SENTENCIA SOBRE EL CEMENTO:
+                    </div>
+                    <div class="verse-group">
+                        — Miradme bien, primates de pantalla y ansiedad:<br>
+                        Habéis inventado máquinas que piensan por vosotros,<br>
+                        pero habéis olvidado cómo manteneros de pie / MIENTRAS EL MUNDO SE DESMONTA A VUESTROS PIES.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOQUE POSTERIOR: FOTOGRAFÍA + NOTA CURATORIAL + PIE MAESTRO -->
+        <div class="second-page-block">
+            <!-- 1. IMAGEN -->
+            <div class="photo-page">
+                <div class="photo-page-bg">
+                    <div class="photo-container">
+                        <div class="photo-wrapper" onclick="openLightbox()">
+                            <img id="main-img" src="image1.jpg" alt="PROYECTO BULD - REALISMO SUCIO XII - POEMA XII">
+                            <div class="watermark">© Daniel Remeseiro</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="photo-details-block">
+                    <div class="photo-details-left-spacer"></div>
+                    <div class="photo-title-center" id="main-img-title">PROYECTO BULD - REALISMO SUCIO XII - POEMA XII</div>
+                    <div class="zoom-icon-btn" onclick="openLightbox()">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. NOTA CURATORIAL ESTILO JUAN JOSÉ MILLÁS -->
+            <div class="curatorial-section">
+                <div class="curatorial-title">Nota Curatorial: La gallina que sabía demasiado</div>
+                <div class="curatorial-text">
+                    <p>Ayer salí a la calle y me encontré con una gallina sobre un bloque de hormigón. Lo extraño no era que estuviera allí, al lado de un cuenco de plástico rojo, sino que me miraba a los ojos con la contundencia de quien acaba de descifrar la última actualización del algoritmo de OpenAI. En este tiempo en que nada es lo que parece y todo lo que parece es un anuncio patrocinado, que una gallina te dirija la palabra no produce extrañeza; al contrario, reconforta. Vivimos en una arquitectura donde los jóvenes no tienen casa pero poseen tres suscripciones a la nube, y donde los niños desarrollan un apego neurótico hacia dispositivos que carecen de pulso. Todo está sutilmente desquiciado, como un mueble de IKEA mal montado cuyas piezas sobrantes son, precisamente, la realidad.</p>
+                    <p>La gallina no parpadea porque no necesita pestañear para procesar la angustia contemporánea. Mientras la Inteligencia Artificial redacta poemas de amor y predice el desplome de las bolsas, la gallina realiza un acto de resistencia ontológica: existe en tres dimensiones, ocupa un espacio físico no alquilable y conserva la dignidad que nosotros empeñamos en el primer crédito rápido. Que un ave de corral se convierta en el único interlocutor sensato de la tarde demuestra que la extrañeza ya no está fuera, sino dentro de nuestros teléfonos. Al final, uno comprende que la verdadera locura no es escuchar a una gallina, sino pretender que todo lo demás funciona con normalidad.</p>
+                </div>
+            </div>
+
+            <!-- 3. PIE MAESTRO OFICIAL BULD -->
+            <footer class="contact-section">
+                <div class="unified-footer-box">
+                    <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | 
+                    <a href="https://wa.me/" target="_blank">WhatsApp</a> | 
+                    <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+                    © Daniel Remeseiro · PROYECTO BULD · REALISMO SUCIO XII · POEMA XII<br>
+                    A Coruña · Agosto 2026
+                </div>
+            </footer>
+        </div>
+
+        <!-- Botón para Guardar en PDF -->
+        <div class="web-actions-container">
+            <button class="btn-pdf" onclick="window.print()">Guardar PDF</button>
+        </div>
+
+    </div>
+
+    <!-- Visor Lightbox Interactivo -->
+    <div id="lightbox" class="lightbox" onclick="closeLightboxOnBg(event)">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content-wrapper">
+            <div class="lightbox-img-container">
+                <img id="lightbox-img" class="lightbox-img" src="" alt="">
+            </div>
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        function openLightbox() {
+            const img = document.getElementById('main-img');
+            const title = document.getElementById('main-img-title');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-caption').innerText = title.innerText;
+            document.getElementById('lightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeLightboxOnBg(event) {
+            if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-content-wrapper')) {
+                closeLightbox();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
